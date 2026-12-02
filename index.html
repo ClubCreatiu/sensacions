@@ -53,45 +53,57 @@ textarea{width:100%;min-height:90px;resize:vertical;border:0;border-radius:14px;
 .note{font-size:14px;line-height:1.5;color:var(--muted)}
 .done{text-align:left;display:flex;flex-direction:column;gap:18px;padding-top:12vh}
 
-/* RESULTATS */
-.res{max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
-.res-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.res-head h1{font-size:clamp(32px,4.2vw,60px)}
-.count{font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums}
-.hero{display:grid;grid-template-columns:auto 1fr 1fr;gap:28px;align-items:stretch}
-@media (max-width:900px){.hero{grid-template-columns:1fr}}
-.big{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px 32px;border-radius:20px;background:rgba(12,59,64,.18)}
-.big .n{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.big .n small{font-size:32px;font-weight:400;color:var(--muted)}
-.lab{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hl{padding:22px 26px;border-radius:20px;border:2px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
-.hl ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:18px;line-height:1.3}
-.hl ol b{font-variant-numeric:tabular-nums}
-.hl.up .lab{color:var(--yellow)} .hl.down .lab{color:var(--coral)}
-.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-@media (max-width:1100px){.blocks{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.blocks{grid-template-columns:1fr}}
-.block{padding:22px 24px;border-radius:20px;background:rgba(12,59,64,.18);display:flex;flex-direction:column;gap:14px;min-width:0}
-.block-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.block-h h3{margin:0;font-size:20px;font-weight:800;text-transform:uppercase}
-.block-h span{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
-.item{display:flex;flex-direction:column;gap:6px}
-.item-t{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.3}
-.item-t b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar{height:8px;border-radius:8px;background:rgba(251,251,248,.2);overflow:hidden}
-.bar span{display:block;height:100%;background:var(--paper);border-radius:8px}
+/* RESULTATS · diapositives */
+body.is-res{padding:0;overflow:hidden}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:3.2vh;padding:7vh 7vw 12vh}
+.slide.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:clamp(14px,1.3vw,24px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.s-title{font-size:clamp(40px,6.4vw,124px);font-weight:800;line-height:.98;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.s-sub{font-size:clamp(18px,1.8vw,34px);font-weight:300;color:var(--muted);max-width:60ch;line-height:1.35}
+.huge{font-size:clamp(120px,20vw,360px);font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.huge small{font-size:.22em;font-weight:400;color:var(--muted);letter-spacing:0}
+.gen{display:grid;grid-template-columns:auto 1fr;gap:6vw;align-items:end;padding-bottom:3vh}
+.hist{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw;align-items:end;height:34vh}
+.hist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1vh;height:100%}
+.hist .col{width:100%;border-radius:10px 10px 0 0;background:rgba(251,251,248,.85);min-height:4px}
+.hist .col.zero{background:rgba(251,251,248,.15)}
+.hist span{font-size:clamp(14px,1.3vw,24px);color:var(--muted);font-variant-numeric:tabular-nums}
+.hist b{font-size:clamp(16px,1.6vw,28px)}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3vh}
+.rank li{display:grid;grid-template-columns:auto 1fr auto;gap:2.4vw;align-items:center;padding:2.4vh 0;border-top:2px solid var(--line)}
+.rank li:last-child{border-bottom:2px solid var(--line)}
+.rank .pos{font-size:clamp(28px,3.4vw,64px);font-weight:800;color:var(--muted)}
+.rank .txt{font-size:clamp(22px,2.4vw,46px);font-weight:600;line-height:1.2}
+.rank .val{font-size:clamp(36px,4.4vw,84px);font-weight:800;font-variant-numeric:tabular-nums}
+.up .val{color:var(--yellow)} .down .val{color:var(--coral)}
+.slide.blk{justify-content:flex-start;padding-top:10vh}
+.blk .s-title{font-size:clamp(34px,4.4vw,84px)}
+.bh{display:flex;justify-content:space-between;align-items:end;gap:3vw}
+.bh .val{font-size:clamp(48px,6vw,112px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.items{display:flex;flex-direction:column;gap:2.6vh}
+.item{display:grid;grid-template-columns:1fr minmax(160px,24vw) auto;gap:2vw;align-items:center}
+.item-t{font-size:clamp(18px,1.8vw,34px);line-height:1.25}
+.item .bar{height:clamp(10px,1.2vh,18px);border-radius:20px;background:rgba(251,251,248,.2);overflow:hidden}
+.item .bar span{display:block;height:100%;background:var(--paper);border-radius:20px}
 .item.top .bar span{background:var(--yellow)} .item.low .bar span{background:var(--coral)}
-.dist{display:flex;gap:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.dist i{font-style:normal;flex:1;text-align:center;border-radius:4px;padding:2px 0;background:rgba(251,251,248,.08)}
+.item .v{font-size:clamp(22px,2.4vw,46px);font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.dist{grid-column:1/-1;display:flex;gap:.5vw;font-size:clamp(12px,1vw,18px);color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-1.4vh}
+.dist i{font-style:normal;padding:2px 10px;border-radius:20px;background:rgba(251,251,248,.08)}
 .dist i.has{background:rgba(251,251,248,.22);color:var(--paper)}
-.opens{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media (max-width:900px){.opens{grid-template-columns:1fr}}
-.open{display:flex;flex-direction:column;gap:12px;min-width:0}
-.open h3{margin:0;font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.postit{padding:16px 18px;border-radius:4px;box-shadow:0 6px 16px rgba(0,40,45,.18);font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24vw),1fr));gap:1.6vw;align-content:start}
+.postit{padding:2.4vh 1.6vw;border-radius:6px;box-shadow:0 8px 20px rgba(0,40,45,.2);font-size:clamp(17px,1.6vw,30px);line-height:1.35;overflow-wrap:anywhere}
 .p0{background:#D9F7EE;color:#0C3B40} .p1{background:#FFD9D2;color:#5A1A16} .p2{background:#FFF1B8;color:#4A3B00}
-.empty{font-size:15px;color:var(--muted);border:2px dashed var(--line);border-radius:12px;padding:18px}
-.question{font-size:clamp(22px,2.6vw,38px);font-weight:800;text-transform:uppercase;line-height:1.15;text-wrap:balance}
+.empty{font-size:clamp(16px,1.4vw,26px);color:var(--muted);border:2px dashed var(--line);border-radius:14px;padding:3vh 2vw}
+.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2.6vh 7vw;font-size:clamp(13px,1.1vw,20px);color:var(--muted);z-index:2}
+.foot .nav{display:flex;align-items:center;gap:12px}
+.foot button{padding:10px 16px;font-size:clamp(13px,1vw,18px);background:transparent;color:var(--paper);border:2px solid var(--line);border-radius:12px}
+.foot .ctr{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+.dots{position:fixed;left:7vw;right:7vw;top:3vh;display:flex;gap:6px;z-index:2}
+.dots i{flex:1;height:4px;border-radius:4px;background:rgba(251,251,248,.22)}
+.dots i.on{background:var(--yellow)}
+@media (max-width:760px){.gen{grid-template-columns:1fr}.item{grid-template-columns:1fr auto}.item .bar{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
@@ -139,18 +151,17 @@ window.SENSACIONS_CONFIG = {
 
 <!-- ============ RESULTATS ============ -->
 <main class="res" id="res" hidden>
-  <div class="res-head">
-    <div><div class="brand">club<b>creatiu</b> · 2026 Report</div><h1>Hem gaudit treballant?</h1></div>
-    <div class="count" id="count">Carregant…</div>
+  <div class="dots" id="dots"></div>
+  <div class="deck" id="deck"></div>
+  <div class="foot">
+    <span>club<b style="color:var(--paper)">creatiu</b> · 2026 Report · <span id="count">Carregant…</span></span>
+    <div class="nav">
+      <button type="button" id="prev" aria-label="Diapositiva anterior">←</button>
+      <span class="ctr" id="ctr"></span>
+      <button type="button" id="next" aria-label="Diapositiva següent">→</button>
+      <button type="button" id="fs">Pantalla completa</button>
+    </div>
   </div>
-  <div class="hero">
-    <div class="big"><span class="lab">Valoració general del 2026</span><span class="n" id="general">–</span></div>
-    <div class="hl up"><span class="lab">El que millor ha anat</span><ol id="tops"></ol></div>
-    <div class="hl down"><span class="lab">On hem de millorar</span><ol id="lows"></ol></div>
-  </div>
-  <div class="blocks" id="blocks"></div>
-  <div class="opens" id="opens"></div>
-  <p class="question">Què hauria de canviar perquè puguem gaudir més aquest 2027?</p>
 </main>
 
 <script>
@@ -198,7 +209,7 @@ window.SENSACIONS_CONFIG = {
   let timer = null;
   function route(){
     const res = location.hash === "#resultats" || location.hash === "#mur";
-    $("test").hidden = res; $("res").hidden = !res;
+    $("test").hidden = res; $("res").hidden = !res; document.body.classList.toggle("is-res", res);
     if (res && !timer){ loadResults(); timer = setInterval(loadResults, 5000); }
     if (!res && timer){ clearInterval(timer); timer = null; }
   }
@@ -285,9 +296,9 @@ window.SENSACIONS_CONFIG = {
     }
   });
 
-  /* ---------- RESULTATS ---------- */
-  let lastSig = "";
-  function li(text, val){ const l = document.createElement("li"); l.textContent = text + " "; const b = document.createElement("b"); b.textContent = fmt(val); l.appendChild(b); return l; }
+  /* ---------- RESULTATS · diapositives ---------- */
+  let lastSig = "", idx = 0, slides = [];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   async function loadResults(){
     try{
@@ -297,63 +308,125 @@ window.SENSACIONS_CONFIG = {
       const sig = rows.map(x => x.id).join(",");
       if (sig === lastSig) return; lastSig = sig;
       render(rows);
-    }catch(e){ $("count").textContent = "No es poden carregar els resultats. Revisa la connexió."; }
+    }catch(e){ $("count").textContent = "no es poden carregar els resultats"; if (!slides.length) render([]); }
+  }
+
+  function slide(eyebrow, title){
+    const s = el("section", "slide");
+    if (eyebrow) s.appendChild(el("p", "eyebrow", eyebrow));
+    if (title) s.appendChild(el("h2", "s-title", title));
+    return s;
   }
 
   function render(rows){
     const n = rows.length;
-    $("count").textContent = n ? n + (n === 1 ? " resposta" : " respostes") : "Encara no hi ha respostes";
+    $("count").textContent = n ? n + (n === 1 ? " resposta" : " respostes") : "encara no hi ha respostes";
     const stats = {};
     ALL.forEach(q => {
       const vals = rows.map(r => Number((r.puntuacions||{})[q.id])).filter(v => v >= 1 && v <= 5);
-      const dist = [1,2,3,4,5].map(v => vals.filter(x => x === v).length);
-      stats[q.id] = { avg: vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null, dist };
+      stats[q.id] = { avg: vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null, dist: [1,2,3,4,5].map(v => vals.filter(x => x === v).length) };
     });
-    const g = stats.g0.avg;
-    $("general").replaceChildren(document.createTextNode(g == null ? "–" : fmt(g)));
-    if (g != null){ const s = document.createElement("small"); s.textContent = " / 5"; $("general").appendChild(s); }
-
     const ranked = ALL.filter(q => q.id !== "g0" && stats[q.id].avg != null).sort((a,b) => stats[b.id].avg - stats[a.id].avg);
-    const top = ranked.slice(0,3), low = ranked.slice(-3).reverse();
-    const topIds = new Set(n ? top.map(q=>q.id) : []), lowIds = new Set(n ? low.map(q=>q.id) : []);
-    $("tops").replaceChildren(...(n ? top.map(q => li(q.text, stats[q.id].avg)) : []));
-    $("lows").replaceChildren(...(n ? low.map(q => li(q.text, stats[q.id].avg)) : []));
+    const top = n ? ranked.slice(0,3) : [], low = n ? ranked.slice(-3).reverse() : [];
+    const topIds = new Set(top.map(q=>q.id)), lowIds = new Set(low.map(q=>q.id));
+    const out = [];
 
-    const blocksEl = $("blocks"); blocksEl.replaceChildren();
+    // 1 · Portada
+    let s = slide("Club Creatiu · 2026", "Hem gaudit treballant?");
+    s.appendChild(el("p", "s-sub", n ? "Resultats del test anònim · " + n + (n === 1 ? " resposta" : " respostes") + ". Sense assenyalar ningú: per parlar-ne i millorar junts." : "Encara no hi ha respostes. Escanegeu el QR i feu el test."));
+    out.push(s);
+
+    // 2 · Valoració general
+    s = slide("Valoració general del 2026", null);
+    const g = el("div", "gen");
+    const hu = el("p", "huge", stats.g0.avg == null ? "–" : fmt(stats.g0.avg));
+    if (stats.g0.avg != null) hu.appendChild(el("small", null, " / 5"));
+    const hist = el("div", "hist");
+    const mx = Math.max(1, ...stats.g0.dist);
+    stats.g0.dist.forEach((c, k) => {
+      const d = el("div"); d.appendChild(el("b", null, String(c)));
+      const col = el("i", "col" + (c ? "" : " zero")); col.style.height = (c / mx * 100) + "%"; d.appendChild(col);
+      d.appendChild(el("span", null, (k+1) + (k === 0 ? " · molt malament" : k === 4 ? " · molt bé" : "")));
+      hist.appendChild(d);
+    });
+    g.append(hu, hist); s.appendChild(g);
+    s.appendChild(el("p", "s-sub", "Quantes persones han triat cada puntuació."));
+    out.push(s);
+
+    // 3 · El que millor ha anat / 4 · On hem de millorar
+    [["El que millor ha anat", top, "up"], ["On hem de millorar", low, "down"]].forEach(([t, list, cls]) => {
+      const sl = slide(t, null); sl.classList.add(cls);
+      if (!list.length) sl.appendChild(el("p", "empty", "Apareixerà quan hi hagi respostes."));
+      else {
+        const ol = el("ol", "rank");
+        list.forEach((q, i) => { const li = el("li"); li.append(el("span", "pos", String(i+1)), el("span", "txt", q.text), el("span", "val", fmt(stats[q.id].avg))); ol.appendChild(li); });
+        sl.appendChild(ol);
+      }
+      out.push(sl);
+    });
+
+    // 5… · Un bloc per diapositiva
     BLOCKS.forEach(b => {
-      const qs = b.items.map(i => i[0]).filter(id => id !== "g0");
-      const avgs = qs.map(id => stats[id].avg).filter(v => v != null);
-      const card = document.createElement("div"); card.className = "block";
-      const hd = document.createElement("div"); hd.className = "block-h";
-      const h3 = document.createElement("h3"); h3.textContent = b.title;
-      const sp = document.createElement("span"); sp.textContent = avgs.length ? fmt(avgs.reduce((a,c)=>a+c,0)/avgs.length) : "–";
-      hd.append(h3, sp); card.appendChild(hd);
-      qs.forEach(id => {
+      const ids = b.items.map(i => i[0]).filter(id => id !== "g0");
+      const avgs = ids.map(id => stats[id].avg).filter(v => v != null);
+      const sl = slide(null, null); sl.classList.add("blk");
+      const bh = el("div", "bh");
+      const left = el("div"); left.append(el("p", "eyebrow", "Bloc"), el("h2", "s-title", b.title));
+      bh.append(left, el("p", "val", avgs.length ? fmt(avgs.reduce((a,c)=>a+c,0)/avgs.length) : "–"));
+      sl.appendChild(bh);
+      const items = el("div", "items");
+      ids.forEach(id => {
         const q = ALL.find(x => x.id === id), st = stats[id];
-        const it = document.createElement("div"); it.className = "item" + (topIds.has(id) ? " top" : lowIds.has(id) ? " low" : "");
-        const t = document.createElement("div"); t.className = "item-t";
-        const tx = document.createElement("span"); tx.textContent = q.text;
-        const v = document.createElement("b"); v.textContent = st.avg == null ? "–" : fmt(st.avg);
-        t.append(tx, v);
-        const bar = document.createElement("div"); bar.className = "bar";
-        const fill = document.createElement("span"); fill.style.width = st.avg == null ? "0" : (st.avg/5*100) + "%"; bar.appendChild(fill);
-        const d = document.createElement("div"); d.className = "dist"; d.title = "Quantes respostes hi ha de cada puntuació (1 a 5)";
-        st.dist.forEach((c, k) => { const i = document.createElement("i"); i.className = c ? "has" : ""; i.textContent = (k+1) + "·" + c; d.appendChild(i); });
-        it.append(t, bar, d); card.appendChild(it);
+        const it = el("div", "item" + (topIds.has(id) ? " top" : lowIds.has(id) ? " low" : ""));
+        const bar = el("div", "bar"); const f = el("span"); f.style.width = st.avg == null ? "0" : (st.avg/5*100) + "%"; bar.appendChild(f);
+        it.append(el("p", "item-t", q.text), bar, el("span", "v", st.avg == null ? "–" : fmt(st.avg)));
+        const d = el("div", "dist");
+        st.dist.forEach((c, k) => d.appendChild(el("i", c ? "has" : "", (k+1) + " → " + c)));
+        it.appendChild(d);
+        items.appendChild(it);
       });
-      blocksEl.appendChild(card);
+      sl.appendChild(items);
+      out.push(sl);
     });
 
-    const opensEl = $("opens"); opensEl.replaceChildren();
+    // Respostes obertes
     OPENS.forEach(([key, title], k) => {
-      const col = document.createElement("div"); col.className = "open";
-      const h3 = document.createElement("h3"); h3.textContent = title; col.appendChild(h3);
+      const sl = slide("Respostes obertes", title);
       const texts = rows.map(r => r[key]).filter(Boolean);
-      if (!texts.length){ const e = document.createElement("div"); e.className = "empty"; e.textContent = "Encara no hi ha comentaris."; col.appendChild(e); }
-      texts.forEach(tx => { const p = document.createElement("div"); p.className = "postit p" + k; p.textContent = tx; col.appendChild(p); });
-      opensEl.appendChild(col);
+      if (!texts.length) sl.appendChild(el("p", "empty", "Encara no hi ha comentaris."));
+      else { const g2 = el("div", "posts"); texts.forEach(t => g2.appendChild(el("div", "postit p" + k, t))); sl.appendChild(g2); }
+      out.push(sl);
     });
+
+    // Tancament
+    s = slide("Posada en comú", "Què hauria de canviar perquè puguem gaudir més aquest 2027?");
+    out.push(s);
+
+    $("deck").replaceChildren(...out);
+    slides = out;
+    $("dots").replaceChildren(...out.map(() => el("i")));
+    show(Math.min(idx, out.length - 1), true);
   }
+
+  function show(i, silent){
+    if (!slides.length) return;
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => { s.classList.toggle("on", k === idx); if (silent && k === idx) s.style.animation = "none"; else s.style.animation = ""; });
+    [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k <= idx));
+    $("ctr").textContent = (idx + 1) + " / " + slides.length;
+  }
+  $("prev").addEventListener("click", () => show(idx - 1));
+  $("next").addEventListener("click", () => show(idx + 1));
+  $("fs").addEventListener("click", () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(()=>{}); });
+  document.addEventListener("keydown", e => {
+    if ($("res").hidden) return;
+    if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); show(idx + 1); }
+    if (["ArrowLeft","PageUp","Backspace"].includes(e.key)) { e.preventDefault(); show(idx - 1); }
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(slides.length - 1);
+    if (e.key === "f" || e.key === "F") $("fs").click();
+  });
+  $("deck").addEventListener("click", e => { show(idx + (e.clientX > window.innerWidth / 3 ? 1 : -1)); });
 
   route();
 })();
