@@ -103,6 +103,16 @@ body.is-res{padding:0;overflow:hidden}
 .dots{position:fixed;left:7vw;right:7vw;top:3vh;display:flex;gap:6px;z-index:2}
 .dots i{flex:1;height:4px;border-radius:4px;background:rgba(251,251,248,.22)}
 .dots i.on{background:var(--yellow)}
+.gest{width:min(820px,94vw);max-height:88vh;overflow:auto;padding:28px;border:0;border-radius:18px;background:#0C3B40;color:var(--paper)}
+.gest::backdrop{background:rgba(0,20,24,.7)}
+.gest-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.gest-cap h2{margin:0}
+.gest .btn{padding:10px 18px;font-size:16px}
+.gest-r{border-top:2px solid var(--line);padding:18px 0;display:grid;gap:10px}
+.gest-r p{margin:0;overflow-wrap:anywhere;line-height:1.4}
+.gest-r small{display:block;color:var(--muted)}
+.gest-b{display:flex;gap:10px;justify-content:flex-end}
+.gest .perill{background:var(--coral);color:#3A0D0A}
 @media (max-width:760px){.gen{grid-template-columns:1fr}.item{grid-template-columns:1fr auto}.item .bar{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -159,10 +169,19 @@ window.SENSACIONS_CONFIG = {
       <button type="button" id="prev" aria-label="Diapositiva anterior">←</button>
       <span class="ctr" id="ctr"></span>
       <button type="button" id="next" aria-label="Diapositiva següent">→</button>
+      <button type="button" id="gest-obre" hidden>Gestiona</button>
       <button type="button" id="fs">Pantalla completa</button>
     </div>
   </div>
 </main>
+
+<!-- ============ GESTIÓ · només amb l'enllaç privat ============ -->
+<dialog class="gest" id="gest" aria-labelledby="gest-t">
+  <div class="gest-cap"><h2 id="gest-t">Gestiona les respostes</h2><button class="btn btn-ghost" id="gest-tanca" type="button">Tanca</button></div>
+  <p class="lead">No ho obris mentre projectes la pantalla. L’ordre és a l’atzar i no hi surt l’hora, perquè el test és anònim.</p>
+  <p class="status" id="gest-estat" role="status" aria-live="polite"></p>
+  <div id="gest-llista"></div>
+</dialog>
 
 <script>
 (function(){
@@ -205,9 +224,24 @@ window.SENSACIONS_CONFIG = {
   const OPENS = [["millor","El millor del 2026"],["pesat","El que més ha pesat"],["canviaria","El que canviaríem per al 2027"]];
   const fmt = n => n.toFixed(1).replace(".", ",");
 
+  /* ---------- CLAU DE GESTIÓ ---------- */
+  // L'enllaç privat (#gestio=…) es guarda en aquest navegador i desapareix de l'adreça.
+  // Qui mana és el servidor: sense la clau bona no esborra res.
+  const CLAU_KEY = "cc-sensacions-gestio";
+  let clau = null;
+  try { clau = localStorage.getItem(CLAU_KEY); } catch(e){}
+  function agafaClau(){
+    if (!location.hash.startsWith("#gestio=")) return;
+    clau = location.hash.slice(8);
+    try { localStorage.setItem(CLAU_KEY, clau); } catch(e){}
+    history.replaceState(null, "", location.pathname + "#resultats");
+  }
+
   /* ---------- ROUTING ---------- */
   let timer = null;
   function route(){
+    agafaClau();
+    $("gest-obre").hidden = !clau;
     const res = location.hash === "#resultats" || location.hash === "#mur";
     $("test").hidden = res; $("res").hidden = !res; document.body.classList.toggle("is-res", res);
     if (res && !timer){ loadResults(); timer = setInterval(loadResults, 5000); }
@@ -297,12 +331,12 @@ window.SENSACIONS_CONFIG = {
   });
 
   /* ---------- RESULTATS · diapositives ---------- */
-  let lastSig = "", idx = 0, slides = [];
+  let lastSig = null, idx = 0, slides = [];
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   async function loadResults(){
     try{
-      const r = await fetch(C.SUPABASE_URL + "/rest/v1/" + TABLE + "?select=id,puntuacions,millor,pesat,canviaria&order=created_at.asc", { headers: H() });
+      const r = await fetch(C.SUPABASE_URL + "/rest/v1/" + TABLE + "?select=id,puntuacions,millor,pesat,canviaria&order=id.asc", { headers: H() });
       if (!r.ok) throw new Error(r.status);
       const rows = await r.json();
       const sig = rows.map(x => x.id).join(",");
@@ -419,7 +453,7 @@ window.SENSACIONS_CONFIG = {
   $("next").addEventListener("click", () => show(idx + 1));
   $("fs").addEventListener("click", () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(()=>{}); });
   document.addEventListener("keydown", e => {
-    if ($("res").hidden) return;
+    if ($("res").hidden || $("gest").open) return;
     if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); show(idx + 1); }
     if (["ArrowLeft","PageUp","Backspace"].includes(e.key)) { e.preventDefault(); show(idx - 1); }
     if (e.key === "Home") show(0);
@@ -427,6 +461,55 @@ window.SENSACIONS_CONFIG = {
     if (e.key === "f" || e.key === "F") $("fs").click();
   });
   $("deck").addEventListener("click", e => { show(idx + (e.clientX > window.innerWidth / 3 ? 1 : -1)); });
+
+  /* ---------- GESTIÓ DE RESPOSTES ---------- */
+  const estat = t => { $("gest-estat").textContent = t; };
+  async function elimina(id){
+    const r = await fetch(C.SUPABASE_URL + "/rest/v1/rpc/sensacions_elimina", {
+      method:"POST", headers:{ ...H(), "Content-Type":"application/json" }, body: JSON.stringify({ clau, resposta: id })
+    });
+    if (r.status === 401 || r.status === 403) throw new Error("clau");
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  const avis = e => estat(e.message === "clau" ? "Aquest enllaç de gestió ja no és vàlid. Obre l’últim que tinguis." : "No s’ha pogut connectar. Torna-ho a provar d’aquí a un moment.");
+
+  async function obreGestio(){
+    $("gest-llista").replaceChildren(); estat("Carregant…");
+    if (!$("gest").open) $("gest").showModal();
+    try{
+      await elimina(-1); // no esborra res: només comprova la clau
+      const r = await fetch(C.SUPABASE_URL + "/rest/v1/" + TABLE + "?select=id,puntuacions,millor,pesat,canviaria", { headers: H() });
+      if (!r.ok) throw new Error(r.status);
+      const rows = await r.json();
+      for (let i = rows.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; }
+      estat(rows.length ? "" : "No hi ha cap resposta.");
+      $("gest-llista").replaceChildren(...rows.map(fitxa));
+    }catch(e){ avis(e); }
+  }
+
+  function fitxa(row){
+    const f = el("div", "gest-r");
+    const camp = (t, v) => { const p = el("p"); p.append(el("small", null, t), v); f.appendChild(p); };
+    camp("Valoració general", ((row.puntuacions || {}).g0 || "–") + " / 5");
+    OPENS.forEach(([k, t]) => { if (row[k]) camp(t, row[k]); });
+    if (!OPENS.some(([k]) => row[k])) f.appendChild(el("p", null, "Sense comentaris."));
+    const b = el("div", "gest-b");
+    const boto = (t, cls, fn) => { const x = el("button", "btn " + cls, t); x.type = "button"; x.addEventListener("click", fn); return x; };
+    const inici = () => b.replaceChildren(boto("Elimina", "btn-ghost", () => {
+      const no = boto("No, deixa-la", "btn-ghost", inici);
+      b.replaceChildren(no, boto("Sí, elimina-la per sempre", "perill", async ev => {
+        ev.target.disabled = true; estat("Eliminant…");
+        try{ await elimina(row.id); f.remove(); estat($("gest-llista").children.length ? "Resposta eliminada." : "Resposta eliminada. Ja no en queda cap."); loadResults(); }
+        catch(e){ avis(e); inici(); }
+      }));
+      no.focus();
+    }));
+    inici(); f.appendChild(b);
+    return f;
+  }
+  $("gest-obre").addEventListener("click", obreGestio);
+  $("gest-tanca").addEventListener("click", () => $("gest").close());
 
   route();
 })();
